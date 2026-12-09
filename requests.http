@@ -41,3 +41,33 @@ Content-Type: application/json
 
 ### Xóa sản phẩm 
 DELETE http://localhost:4000/api/products/7
+
+
+GET http://localhost:4000/api/xyz
+
+### Bài 1: Cập nhật tồn kho hợp lệ (200)
+PATCH http://localhost:4000/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": 25
+}
+
+PATCH http://localhost:4000/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": -3
+}
+
+GET http://localhost:4000/api/categories
+
+PUT http://localhost:4000/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Hộp Quà Sinh Nhật Pastel",
+  "price": -1,
+  "category": "Hộp quà",
+  "stock": 10
+}
