@@ -6,13 +6,13 @@ GET {{api}}/health
 ### 2. Danh sách danh mục (mong đợi 200)
 GET {{api}}/categories
 
-### 3. Phân trang + sắp xếp (mong đợi 200 - chụp ảnh nộp bài)
+### 3. Phân trang + sắp xếp (mong đợi 200)
 GET {{api}}/products?page=1&limit=4&sort=price_asc
 
 ### 4. Tìm kiếm không phân biệt dấu (mong đợi 200)
 GET {{api}}/products?keyword=ao
 
-### 5. Lỗi query sai định dạng (mong đợi 400 có errors - chụp ảnh nộp bài)
+### 5. Lỗi query sai định dạng (mong đợi 400 có errors)
 GET {{api}}/products?sort=abc&page=0
 
 ### 6. Tạo sản phẩm sai dữ liệu (mong đợi 400 có errors)
@@ -35,7 +35,7 @@ Content-Type: application/json
   "stock": 5
 }
 
-### 8. Đặt hàng thành công có transaction (mong đợi 201 - chụp ảnh nộp bài)
+### 8. Đặt hàng thành công có transaction (mong đợi 201)
 POST {{api}}/orders
 Content-Type: application/json
 
@@ -49,7 +49,7 @@ Content-Type: application/json
   ]
 }
 
-### 9. Đặt hàng vượt quá tồn kho (mong đợi 409 - chụp ảnh nộp bài)
+### 9. Đặt hàng vượt quá tồn kho (mong đợi 409)
 POST {{api}}/orders
 Content-Type: application/json
 
@@ -64,3 +64,17 @@ Content-Type: application/json
 
 ### 10. Xóa sản phẩm đã nằm trong đơn hàng (mong đợi 409)
 DELETE {{api}}/products/1
+
+### Lọc đơn hàng theo trạng thái pending
+GET {{api}}/orders?status=pending
+
+### Lỗi status không hợp lệ (400)
+GET {{api}}/orders?status=invalid_status
+
+### Chuyển đơn #1 sang cancelled
+PATCH {{api}}/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "cancelled"
+}
