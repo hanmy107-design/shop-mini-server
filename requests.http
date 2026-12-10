@@ -1,73 +1,66 @@
-### Kiểm tra server
-GET http://localhost:4000/api/health
+@api = http://localhost:4000/api
 
-### Lấy tất cả sản phẩm
-GET http://localhost:4000/api/products
+### 1. Kiểm tra health
+GET {{api}}/health
 
-### Tìm kiếm theo tên và danh mục
-GET http://localhost:4000/api/products?keyword=quà&category=Hộp quà
+### 2. Danh sách danh mục (mong đợi 200)
+GET {{api}}/categories
 
-### Lấy 1 sản phẩm
-GET http://localhost:4000/api/products/2
+### 3. Phân trang + sắp xếp (mong đợi 200 - chụp ảnh nộp bài)
+GET {{api}}/products?page=1&limit=4&sort=price_asc
 
-### Thêm sản phẩm
-POST http://localhost:4000/api/products
+### 4. Tìm kiếm không phân biệt dấu (mong đợi 200)
+GET {{api}}/products?keyword=ao
+
+### 5. Lỗi query sai định dạng (mong đợi 400 có errors - chụp ảnh nộp bài)
+GET {{api}}/products?sort=abc&page=0
+
+### 6. Tạo sản phẩm sai dữ liệu (mong đợi 400 có errors)
+POST {{api}}/products
 Content-Type: application/json
 
 {
-  "name": "Hộp quà tân gia",
-  "price": 390000,
-  "category": "Hộp quà",
-  "stock": 15
+  "name": "A",
+  "price": -1
 }
 
-### Thêm sản phẩm sai dữ liệu (mong đợi 400)
-POST http://localhost:4000/api/products
+### 7. Tạo sản phẩm sai categoryId tham chiếu (mong đợi 400)
+POST {{api}}/products
 Content-Type: application/json
 
 {
-  "name": "",
-  "price": -5
+  "name": "Hộp quà test",
+  "price": 150000,
+  "categoryId": 99,
+  "stock": 5
 }
 
-### Sửa sản phẩm
-PUT http://localhost:4000/api/products/1
+### 8. Đặt hàng thành công có transaction (mong đợi 201 - chụp ảnh nộp bài)
+POST {{api}}/orders
 Content-Type: application/json
 
 {
-  "price": 340000,
-  "stock": 10
+  "customerName": "Nguyễn Văn A",
+  "phone": "0912345678",
+  "address": "123 Nguyễn Huệ, Quận 1, TP.HCM",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 1 }
+  ]
 }
 
-### Xóa sản phẩm 
-DELETE http://localhost:4000/api/products/7
-
-
-GET http://localhost:4000/api/xyz
-
-### Bài 1: Cập nhật tồn kho hợp lệ (200)
-PATCH http://localhost:4000/api/products/1/stock
+### 9. Đặt hàng vượt quá tồn kho (mong đợi 409 - chụp ảnh nộp bài)
+POST {{api}}/orders
 Content-Type: application/json
 
 {
-  "stock": 25
+  "customerName": "Trần Thị B",
+  "phone": "0987654321",
+  "address": "456 Lê Lợi, Quận 1, TP.HCM",
+  "items": [
+    { "productId": 3, "quantity": 50 }
+  ]
 }
 
-PATCH http://localhost:4000/api/products/1/stock
-Content-Type: application/json
-
-{
-  "stock": -3
-}
-
-GET http://localhost:4000/api/categories
-
-PUT http://localhost:4000/api/products/1
-Content-Type: application/json
-
-{
-  "name": "Hộp Quà Sinh Nhật Pastel",
-  "price": -1,
-  "category": "Hộp quà",
-  "stock": 10
-}
+### 10. Xóa sản phẩm đã nằm trong đơn hàng (mong đợi 409)
+DELETE {{api}}/products/1
